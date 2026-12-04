@@ -1,0 +1,41 @@
+name: XOS Kernel Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "kernel/**"
+      - ".github/workflows/kernel-build.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "kernel/**"
+      - ".github/workflows/kernel-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-aarch64:
+    name: Build freestanding AArch64 kernel scaffold
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-none
+
+      - name: Build kernel ELF
+        working-directory: kernel
+        run: cargo build --release
+
+      - name: Upload ELF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xos-kernel-aarch64-elf
+          path: kernel/target/aarch64-unknown-none/release/xos-kernel
+          if-no-files-found: error
