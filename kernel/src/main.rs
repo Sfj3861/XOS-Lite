@@ -4,6 +4,7 @@
 use core::panic::PanicInfo;
 
 core::arch::global_asm!(include_str!("boot.S"));
+core::arch::global_asm!(include_str!("vectors.S"));
 
 /// First Rust function called by the architecture entry stub.
 ///
@@ -11,6 +12,16 @@ core::arch::global_asm!(include_str!("boot.S"));
 /// know the Galaxy A15 boot handoff, memory map, or debug UART configuration.
 #[no_mangle]
 pub extern "C" fn kernel_main() -> ! {
+    halt()
+}
+
+/// Temporary sink for every exception vector.
+///
+/// This intentionally halts instead of attempting an unsafe exception return.
+/// Proper context saving, syndrome decoding, and recovery will be implemented
+/// after the boot contract and exception level are established.
+#[no_mangle]
+pub extern "C" fn xos_exception_unhandled() -> ! {
     halt()
 }
 
