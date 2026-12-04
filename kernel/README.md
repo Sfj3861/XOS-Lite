@@ -1,21 +1,38 @@
 # XOS Kernel
 
-This directory is reserved for the independent XOS kernel. The kernel is not implemented yet.
+The independent XOS kernel workspace is now scaffolded as a freestanding Rust/AArch64 ELF build. This is an early compile target, not a bootable phone image.
 
 ## Initial target
 
-- Architecture: AArch64 (ARM64)
+- Architecture: AArch64 (ARM64), target triple `aarch64-unknown-none`
 - First device target: Samsung Galaxy A15 4G, MediaTek Helio G99 / MT6789
 - Kernel design: provisional modular monolith
-- Main implementation language: Rust, with AArch64 assembly for entry code and limited C interoperability where justified
+- Main implementation language: Rust
+- Architecture entry stub: AArch64 assembly
 
-## Do not assume
+## Current implementation
 
-- The Android/Linux kernel is not the XOS kernel.
-- The previous Android app prototype is not a bootable OS.
-- ARM64 compilation alone does not establish support for the Galaxy A15.
-- No device-tree, boot-image, display, storage, or modem support is available merely by creating this directory.
+- Freestanding `no_std` Rust crate.
+- Provisional `_start` assembly entry and 64 KiB bootstrap stack.
+- Minimal Rust kernel entry and panic halt loop.
+- Linker script with no assumed physical load address.
+- Cargo cross-compilation configuration.
+- GitHub Actions workflow that builds the ELF and uploads it as an artifact.
 
-## First implementation gate
+## Current limitations
 
-Before adding device-specific boot code, document the boot protocol and execution state supplied to the kernel. Establish a reproducible cross-compilation environment and a safe emulator/development-board test target. Device flashing is explicitly out of scope until there is a verified build, exact hardware identification, and a tested recovery procedure.
+- The entry stub is not based on a validated Galaxy A15 boot handoff.
+- No physical load address or boot image format has been selected.
+- No exception vectors, MMU setup, memory allocator, interrupt controller, timer, scheduler, UART, or device drivers exist yet.
+- The stub does not initialize platform hardware and must not be flashed to a phone.
+- A successful ELF build would prove compilation/linking only, not that the kernel boots.
+
+## Next milestones
+
+1. Confirm the cross-build and inspect the ELF.
+2. Define a documented boot contract and test target.
+3. Add exception vectors and safe early CPU initialization.
+4. Add memory map discovery and page-table management.
+5. Investigate the MT6789 boot chain and hardware documentation before any device-specific image work.
+
+Do not flash experimental images to the Galaxy A15. Device testing requires a validated boot path and a tested recovery procedure.
