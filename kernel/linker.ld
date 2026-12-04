@@ -17,6 +17,11 @@ SECTIONS
         *(.text .text.*)
     }
 
+    .text.vectors : ALIGN(2048)
+    {
+        KEEP(*(.text.vectors))
+    }
+
     .rodata : ALIGN(4096)
     {
         *(.rodata .rodata.*)
