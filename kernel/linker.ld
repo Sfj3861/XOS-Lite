@@ -11,15 +11,19 @@ SECTIONS
 {
     . = 0;
 
-    .text : ALIGN(4096)
+    .text.boot : ALIGN(4096)
     {
         KEEP(*(.text.boot))
-        *(.text .text.*)
     }
 
     .text.vectors : ALIGN(2048)
     {
         KEEP(*(.text.vectors))
+    }
+
+    .text : ALIGN(4096)
+    {
+        *(.text .text.*)
     }
 
     .rodata : ALIGN(4096)
