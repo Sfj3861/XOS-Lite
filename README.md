@@ -1,43 +1,37 @@
 # XOS Lite
 
-**XOS Lite** is the lightweight edition of the XOS project. The first prototype is an Android application that provides an initial XOS-style home screen and a small set of built-in tools.
+**XOS Lite is the foundational edition and shared engineering baseline of the XOS operating-system family.** The long-term goal is an independent ARM64 mobile operating system with its own kernel, hardware abstraction layer, system services, native XUI, and XPS application system.
 
-> **Project status:** early preview / experimental prototype. This is not a standalone operating system and does not replace Android.
+The first hardware target is the **Samsung Galaxy A15 4G (MediaTek Helio G99 / MT6789)**.
 
-## Current prototype
+> **Project status:** early architecture and bring-up planning. XOS does not yet have a bootable kernel or a working mobile system image. The existing Android application prototype is only an earlier UI experiment; it is not the operating system and does not replace Android.
 
-- XOS Lite home screen
-- Local notes with persistent storage
-- Basic four-operation calculator
-- X Store placeholder screen
-- Android document picker entry point
-- Basic settings and version information
+## XOS editions
 
-## Planned components
+- **XOS Lite:** minimal system profile; no bundled Python or JavaScript runtimes.
+- **XOS:** standard profile, including Python and JavaScript runtimes.
+- **XOS Plus:** extended profile and tools, also including those runtimes.
 
-- XUI: native XOS interface layer
-- XPS: X Package System and package installer
-- X Store: application catalogue and distribution
-- Dedicated file manager
-- More built-in applications
+All editions are intended to share the same kernel, core interfaces, and foundational components. Their differences should be expressed through system profiles and optional components.
 
-## Edition policy
+## Architecture
 
-XOS Lite is intended to omit bundled Python and JavaScript runtimes to keep the base installation small. Apps that require those runtimes will not be supported by Lite. The standard XOS and XOS Plus editions are planned to include them.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the architecture, development milestones, and hardware constraints.
 
-## Build
+The independent kernel workspace begins in [kernel/](kernel/). It is currently documentation only; kernel implementation has not started.
 
-Open this repository in Android Studio and let Gradle sync. Build and run the `app` configuration on an Android device or emulator.
+## Previous Android prototype
 
-- Android Gradle Plugin: 8.7.3
-- Kotlin: 2.0.21
-- Compile SDK: 35
-- Minimum Android version: Android 8.0 (API 26)
+The repository still contains an experimental Android application created during early UI exploration. It may be used as a visual reference, but it is not the boot path or foundation of the independent kernel. Do not treat its APK as an XOS operating-system release.
+
+## Development principles
+
+- Build and test a freestanding ARM64 kernel before attempting phone bring-up.
+- Keep generic kernel code separate from MediaTek MT6789 platform support.
+- Validate builds in emulation or suitable development hardware first.
+- Do not flash experimental images to a personal phone without a verified build and tested recovery procedure.
+- Do not claim hardware support until it has been demonstrated on the exact device.
 
 ## License
 
 This project is distributed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
-
-## Disclaimer
-
-This is an experimental project under active development. Features described as planned are not implemented yet.
