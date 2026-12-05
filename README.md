@@ -4,7 +4,7 @@
 
 The first hardware target is the **Samsung Galaxy A15 4G (MediaTek Helio G99 / MT6789)**.
 
-> **Project status:** early architecture and bring-up planning. XOS does not yet have a bootable kernel or a working mobile system image. The existing Android application prototype is only an earlier UI experiment; it is not the operating system and does not replace Android.
+> **Project status:** early kernel development. XOS has a freestanding AArch64 kernel scaffold and host-tested generic memory-map validation, but no bootable kernel or working mobile system image. The existing Android application prototype is only an earlier UI experiment; it is not the operating system and does not replace Android.
 
 ## XOS editions
 
@@ -18,7 +18,7 @@ All editions are intended to share the same kernel, core interfaces, and foundat
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the architecture, development milestones, and hardware constraints.
 
-The independent kernel workspace begins in [kernel/](kernel/). It is currently documentation only; kernel implementation has not started.
+The independent kernel implementation is in [kernel/](kernel/). Its current ELF is a compile/test scaffold, not a bootable device image.
 
 ## Previous Android prototype
 
