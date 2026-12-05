@@ -1,6 +1,6 @@
 # XOS Kernel
 
-The independent XOS kernel workspace is scaffolded as a freestanding Rust/AArch64 ELF build. This is an early compile target, not a bootable phone image.
+The independent XOS kernel now has a freestanding Rust/AArch64 ELF build plus a small host-testable core library. This is still an early compile/test target, not a bootable phone image.
 
 ## Initial target
 
@@ -12,13 +12,14 @@ The independent XOS kernel workspace is scaffolded as a freestanding Rust/AArch6
 
 ## Current implementation
 
-- Freestanding `no_std` Rust crate.
+- Freestanding `no_std` kernel binary.
 - Provisional `_start` assembly entry and 64 KiB bootstrap stack.
 - Architectural 16-slot AArch64 exception vector table, aligned to 2 KiB.
 - Temporary exception sink and panic halt loop.
 - Linker script with no assumed physical load address.
-- Cargo cross-compilation configuration.
-- GitHub Actions workflow that builds the ELF and uploads it as an artifact.
+- Host-testable `no_std` core library.
+- Generic memory-region definitions and validation for empty, overflowing, and overlapping ranges.
+- CI host tests, formatting/Clippy checks, AArch64 ELF build, and ELF inspection.
 
 ## Current limitations
 
@@ -26,7 +27,8 @@ The independent XOS kernel workspace is scaffolded as a freestanding Rust/AArch6
 - The exception vector table is linked but is not installed into VBAR_EL1.
 - Exception context is not saved and exceptions are not decoded or recovered.
 - No physical load address or boot image format has been selected.
-- No MMU setup, memory allocator, interrupt controller, timer, scheduler, UART, or device drivers exist yet.
+- No MMU setup, physical allocator, interrupt controller, timer, scheduler, UART, or device drivers exist yet.
+- Memory-map validation is generic; it does not discover RAM or reserve platform memory.
 - The stub does not initialize platform hardware and must not be flashed to a phone.
 - A successful ELF build proves compilation/linking only, not that the kernel boots.
 
@@ -34,8 +36,9 @@ The independent XOS kernel workspace is scaffolded as a freestanding Rust/AArch6
 
 1. Confirm the cross-build and inspect the ELF.
 2. Define a documented boot contract and test target.
-3. Establish safe exception-level setup and install the vector table.
-4. Add memory map discovery and page-table management.
-5. Investigate the MT6789 boot chain and hardware documentation before any device-specific image work.
+3. Parse a selected boot-provided memory description and normalize its regions.
+4. Establish safe exception-level setup and install the vector table.
+5. Add physical page allocation and page-table management.
+6. Investigate the MT6789 boot chain and hardware documentation before any device-specific image work.
 
 Do not flash experimental images to the Galaxy A15. Device testing requires a validated boot path and a tested recovery procedure.
