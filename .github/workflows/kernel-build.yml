@@ -17,6 +17,30 @@ permissions:
   contents: read
 
 jobs:
+  host-checks:
+    name: Host tests and formatting
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Check formatting
+        working-directory: kernel
+        run: cargo fmt --all -- --check
+
+      - name: Run host unit tests
+        working-directory: kernel
+        run: cargo test --lib
+
+      - name: Run Clippy on host library
+        working-directory: kernel
+        run: cargo clippy --lib -- -D warnings
+
   build-aarch64:
     name: Build freestanding AArch64 kernel scaffold
     runs-on: ubuntu-latest
@@ -31,7 +55,14 @@ jobs:
 
       - name: Build kernel ELF
         working-directory: kernel
-        run: cargo build --release
+        run: cargo build --release --target aarch64-unknown-none
+
+      - name: Verify ELF file type and entry point
+        working-directory: kernel
+        run: |
+          file target/aarch64-unknown-none/release/xos-kernel
+          llvm-readelf -h target/aarch64-unknown-none/release/xos-kernel
+          llvm-readelf -S target/aarch64-unknown-none/release/xos-kernel
 
       - name: Upload ELF artifact
         uses: actions/upload-artifact@v4
